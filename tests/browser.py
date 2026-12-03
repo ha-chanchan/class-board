@@ -160,7 +160,7 @@ with sync_playwright() as pw, TemporaryDirectory() as profile:
     assert page.locator("#todayEditor select").first.input_value() == "さんすう"
     click("closeToday")
     assert page.evaluate("Array.from({length:11},(_,n)=>minuteReading(n))") == [
-        "0ぷん","1ぷん","2ふん","3ぷん","4ぷん","5ふん","6ぷん","7ふん","8ぷん","9ふん","10ぷん"]
+        "0分","1ぷん","2ふん","3ぷん","4ぷん","5ふん","6ぷん","7ふん","8ぷん","9ふん","10ぷん"]
     # Older settings remain readable even if the newer key is malformed.
     page.evaluate("""() => {
         localStorage.setItem('classboard-schedule-v2', localStorage.getItem('classboard-schedule-v3'));
